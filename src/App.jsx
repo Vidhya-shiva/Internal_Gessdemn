@@ -6,13 +6,17 @@ import ServicesPage from './Pages/Services';
 import CareerPage from './Pages/Company/Careers';
 import Footer from './Components/Footer';
 import ContactPage from './Pages/Company/ContactUs';
-
+import TermsAndConditions from './Components/TermsAndConditions';
+import PrivacyPolicy from './Components/PrivacyPolicy';
+import ScrollToTop from './Components/ScrollToTop';
+import Blogpage from './Pages/Blog';
 
 
 
 function App() {
   return (
    <Router>
+    <ScrollToTop />
     <Navbar />
     <Routes>
       <Route path="/" element={<Home />} />
@@ -20,6 +24,9 @@ function App() {
       <Route path="/company/aboutus" element={<AboutPage />} />
       <Route path="/company/careers" element={<CareerPage />} />
       <Route path="/company/contactus" element={<ContactPage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/terms-conditions" element={<TermsAndConditions />} />
+      <Route path="/blog" element={<Blogpage />} />
     </Routes>
     <Footer />
    </Router>

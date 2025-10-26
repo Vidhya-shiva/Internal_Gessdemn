@@ -1,13 +1,168 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>internalwebsite</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="GESSDEMN Global Services - Your trusted partner for comprehensive IT solutions including web development, mobile apps, digital marketing, and software development." />
+  <meta name="keywords"
+    content="IT solutions, web development, mobile apps, digital marketing, software development, GESSDEMN" />
+  <meta name="author" content="GESSDEMN Global Services" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="GESSDEMN Global Services - IT Solutions & Digital Services" />
+  <meta property="og:description"
+    content="End-to-end IT Solutions company providing website development, mobile applications, software development, and digital marketing services." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.gessdemn.com" />
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GESSDEMN Global Services" />
+  <meta name="twitter:description"
+    content="Your trusted partner for comprehensive IT solutions and digital services." />
+
+  <!-- Preload Critical Resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Theme Color for Mobile Browsers -->
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Favicon and Apple Touch Icons - CORRECTED WITHOUT SLASH -->
+  <link rel="apple-touch-icon" sizes="180x180" href="logo_GGS.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="logo_GGS.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo_GGS.png">
+  <link rel="shortcut icon" href="logo_GGS.png" type="image/png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://www.gessdemn.com" />
+
+  <title>GESSDEMN Global Services - IT Solutions & Digital Services</title>
+
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "GESSDEMN Global Services",
+      "url": "https://www.gessdemn.com",
+      "logo": "https://www.gessdemn.com/logo_GGS.png",
+      "description": "End-to-end IT Solutions company providing website development, mobile applications, software development, and digital marketing services.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Coimbatore",
+        "addressRegion": "Tamilnadu",
+        "addressCountry": "India"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91 9043405419",
+        "contactType": "customer service",
+        "email": "info@gessdemn.com"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61574659187497",
+        "https://x.com/gessdemn750",
+        "https://www.linkedin.com/company/gessdemn"
+      ]
+    }
+    </script>
+
+  <!-- Performance Optimization -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+
+  <style>
+    /* Critical CSS for initial load */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #ffffff;
+    }
+
+    /* Loading animation */
+    #root:empty::before {
+      content: '';
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f4f6;
+      border-top: 4px solid #2563eb;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    /* Prevent flash of unstyled content */
+    .js-loading *,
+    .js-loading *:before,
+    .js-loading *:after {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+
+<body class="js-loading">
+  <noscript>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+      <h1>JavaScript Required</h1>
+      <p>This website requires JavaScript to function properly. Please enable JavaScript in your browser settings.</p>
+      <p>For assistance, contact us at <a href="mailto:info@gessdemn.com">info@gessdemn.com</a></p>
+    </div>
+  </noscript>
+
+  <div id="root">
+    <!-- React app will be mounted here -->
+  </div>
+
+  <script type="module" src="/src/main.jsx"></script>
+
+  <script>
+    // Remove loading class when page is loaded
+    document.addEventListener('DOMContentLoaded', function () {
+      document.body.classList.remove('js-loading');
+    });
+
+    // Error handling for failed module loading
+    window.addEventListener('error', function (e) {
+      if (e.target.tagName === 'SCRIPT' && e.target.type === 'module') {
+        console.error('Module loading failed:', e.error);
+        const root = document.getElementById('root');
+        if (root) {
+          root.innerHTML = `
+              <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+                <h2>Application Loading Error</h2>
+                <p>We're having trouble loading the application. Please refresh the page or try again later.</p>
+                <button onclick="window.location.reload()" style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                  Refresh Page
+                </button>
+              </div>
+            `;
+        }
+      }
+    });
+  </script>
+</body>
+
 </html>
