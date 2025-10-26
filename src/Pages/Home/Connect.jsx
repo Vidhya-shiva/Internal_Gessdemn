@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Send, User, Phone, Mail, MessageSquare } from 'lucide-react';
 import yourImage from '../../assets/Contact_us.png';
 
-const Connect = () => {
+const Connect = ({ autoOpen = false }) => {
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
@@ -10,6 +10,16 @@ const Connect = () => {
         email: '',
         service: ''
     });
+
+    // Auto-open form when component mounts if autoOpen prop is true and user hasn't closed it before
+    useEffect(() => {
+        if (autoOpen) {
+            const hasClosedPopup = sessionStorage.getItem('formPopupClosed');
+            if (!hasClosedPopup) {
+                setIsFormOpen(true);
+            }
+        }
+    }, [autoOpen]);
 
     const services = [
         'Web Development',
@@ -30,6 +40,11 @@ const Connect = () => {
         }));
     };
 
+    const handleCloseForm = () => {
+        setIsFormOpen(false);
+        sessionStorage.setItem('formPopupClosed', 'true');
+    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
 
@@ -45,6 +60,7 @@ const Connect = () => {
 
         setFormData({ name: '', number: '', email: '', service: '' });
         setIsFormOpen(false);
+        sessionStorage.setItem('formPopupClosed', 'true');
     };
 
     return (
@@ -77,7 +93,7 @@ const Connect = () => {
                             {/* Left Side - Form */}
                             <div className="w-full md:w-1/2 p-8 md:p-12 relative">
                                 <button
-                                    onClick={() => setIsFormOpen(false)}
+                                    onClick={handleCloseForm}
                                     className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition-colors"
                                 >
                                     <X size={24} />

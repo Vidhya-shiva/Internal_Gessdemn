@@ -4,9 +4,15 @@ import img2 from '../assets/mobile_app.jpg';
 import img3 from '../assets/web_development.jpg';
 import img4 from '../assets/digital_marketing.jpg';
 import img5 from '../assets/BPO.jpg'
+import { useNavigate } from "react-router-dom";
 
 const ServicesPage = () => {
   const [visibleSections, setVisibleSections] = useState([]);
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate("/company/contactus");
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -67,12 +73,12 @@ const ServicesPage = () => {
 
   return (
     <div className="bg-white">
-      
+
       {/* Hero */}
       <div className="relative border-b border-gray-200 py-32 lg:py-40 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-white"></div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <div 
+          <div
             className="inline-block text-sm text-blue-600 font-semibold mb-6 px-4 py-2 bg-blue-50 rounded-full uppercase tracking-wide"
             style={{
               animation: 'fadeInUp 0.6s ease-out'
@@ -80,7 +86,7 @@ const ServicesPage = () => {
           >
             OUR SERVICES
           </div>
-          <h1 
+          <h1
             className="text-5xl lg:text-7xl xl:text-8xl font-bold text-gray-900 mb-8 leading-tight"
             style={{
               animation: 'fadeInUp 0.6s ease-out 0.2s both'
@@ -89,7 +95,7 @@ const ServicesPage = () => {
             Solutions That Drive<br />
             <span className="text-blue-600">Business Growth</span>
           </h1>
-          <p 
+          <p
             className="text-xl lg:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed"
             style={{
               animation: 'fadeInUp 0.6s ease-out 0.4s both'
@@ -104,16 +110,14 @@ const ServicesPage = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="space-y-16">
           {services.map((service, index) => (
-            <div 
+            <div
               key={service.id}
               data-index={index}
-              className={`grid lg:grid-cols-2 gap-12 items-center transition-all duration-700 ${
-                index % 2 === 1 ? 'lg:grid-flow-dense' : ''
-              } ${
-                visibleSections.includes(String(index))
+              className={`grid lg:grid-cols-2 gap-12 items-center transition-all duration-700 ${index % 2 === 1 ? 'lg:grid-flow-dense' : ''
+                } ${visibleSections.includes(String(index))
                   ? 'opacity-100 translate-y-0'
                   : 'opacity-0 translate-y-12'
-              }`}
+                }`}
             >
               <div className={index % 2 === 1 ? 'lg:col-start-2' : ''}>
                 <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -124,8 +128,8 @@ const ServicesPage = () => {
                 </p>
                 <ul className="space-y-2 mb-6">
                   {service.features.map((feature, idx) => (
-                    <li 
-                      key={idx} 
+                    <li
+                      key={idx}
                       className="flex items-center text-gray-700"
                       style={{
                         animation: visibleSections.includes(String(index))
@@ -138,8 +142,8 @@ const ServicesPage = () => {
                     </li>
                   ))}
                 </ul>
-                <a 
-                  href="#" 
+                <a
+                  href="#"
                   className="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 group"
                 >
                   <span>Learn more</span>
@@ -148,8 +152,8 @@ const ServicesPage = () => {
               </div>
               <div className={index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}>
                 <div className="overflow-hidden">
-                  <img 
-                    src={service.image} 
+                  <img
+                    src={service.image}
                     alt={service.title}
                     className="w-full h-80 object-cover bg-gray-100 transition-transform duration-500 hover:scale-105"
                   />
@@ -191,11 +195,11 @@ const ServicesPage = () => {
 
       {/* CTA */}
       <div className="py-20">
-        <div 
+        <div
           className="max-w-4xl mx-auto px-6 lg:px-8 text-center"
           data-index="cta"
         >
-          <h2 
+          <h2
             className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4"
             style={{
               animation: visibleSections.includes('cta')
@@ -205,7 +209,7 @@ const ServicesPage = () => {
           >
             Ready to Transform Your Business?
           </h2>
-          <p 
+          <p
             className="text-lg text-gray-600 mb-8"
             style={{
               animation: visibleSections.includes('cta')
@@ -215,7 +219,7 @@ const ServicesPage = () => {
           >
             Let's discuss how our services can help you achieve your goals
           </p>
-          <div 
+          <div
             className="flex flex-col sm:flex-row gap-4 justify-center"
             style={{
               animation: visibleSections.includes('cta')
@@ -223,7 +227,10 @@ const ServicesPage = () => {
                 : 'none'
             }}
           >
-            <button className="bg-blue-600 text-white px-8 py-3 font-medium hover:bg-blue-700 transition-colors">
+            <button
+              onClick={handleClick}
+              className="bg-blue-600 text-white px-8 py-3 font-medium hover:bg-blue-700 transition-colors"
+            >
               Get Started
             </button>
             <button className="border border-gray-300 text-gray-700 px-8 py-3 font-medium hover:bg-gray-50 transition-colors">

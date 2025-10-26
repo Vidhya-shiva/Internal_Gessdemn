@@ -104,7 +104,7 @@ const Hero = () => {
             <div className="text-center max-w-xs sm:max-w-md md:max-w-3xl lg:max-w-4xl w-full">
               {/* Company Name - Centered Above Content */}
               <div className="mb-4 sm:mb-6 md:mb-8">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white tracking-wider drop-shadow-lg">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white tracking-wider drop-shadow-[2px_2px_4px_black]">
                   Gessdemn Global Services
                 </h1>
                 <div className="w-16 sm:w-20 md:w-24 h-0.5 bg-gradient-to-r from-transparent via-blue-400 to-transparent mx-auto mt-3 sm:mt-4"></div>

@@ -22,7 +22,7 @@ const Home = () => {
                 <Tech />
 
             {/*Connect Section */}
-               <Connect /> 
+               <Connect autoOpen={true} /> 
     </div>
 
   );
