@@ -43,7 +43,7 @@ const Tech = () => {
           
           {/* Header */}
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold text-blue-800 mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-[#1b4c87] mb-4">
               Technologies We Use
             </h1>
             <p className="text-lg text-gray-600">

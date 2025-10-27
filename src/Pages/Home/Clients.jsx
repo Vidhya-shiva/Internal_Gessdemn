@@ -48,7 +48,7 @@ const Clients = () => {
   return (
     <section className="py-16 bg-gray-50 overflow-hidden">
       <div className="container mx-auto px-4 mb-12">
-        <h2 className="text-4xl font-bold text-center text-gray-800 mb-4">
+        <h2 className="text-4xl font-bold text-center text-[#1b4c87] mb-4">
           Our Trusted Clients
         </h2>
         <p className="text-center text-gray-600 max-w-2xl mx-auto text-lg">

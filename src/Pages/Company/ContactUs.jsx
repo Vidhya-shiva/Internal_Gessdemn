@@ -1,15 +1,26 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 import { ImLocation2 } from "react-icons/im";
+import { useLocation } from "react-router-dom";
 
 const ContactPage = () => {
+  const location = useLocation();
+  
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
+    service: "",
     message: "",
   });
+
+  // Pre-select service if passed from another page
+  useEffect(() => {
+    if (location.state?.preSelectedService) {
+      setForm(prev => ({ ...prev, service: location.state.preSelectedService }));
+    }
+  }, [location.state]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -18,7 +29,7 @@ const ContactPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const whatsappNumber = "919043405419"; // WhatsApp number without '+'
-    const text = `*Contact Form Submission*\n\n👤 *Name:* ${form.name}\n📧 *Email:* ${form.email}\n📱 *Phone:* ${form.phone}\n💬 *Message:* ${form.message}`;
+    const text = `*Contact Form Submission*\n\n👤 *Name:* ${form.name}\n📧 *Email:* ${form.email}\n📱 *Phone:* ${form.phone}\n🔧 *Service Required:* ${form.service}\n💬 *Message:* ${form.message}`;
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
   };
@@ -27,7 +38,7 @@ const ContactPage = () => {
     <div className="relative min-h-screen flex flex-col justify-center bg-gradient-to-br from-blue-50 via-white to-blue-100 px-6 md:px-16 py-20 overflow-hidden">
       
       {/* Abstract Background Shapes */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+     <div className="absolute top-0 left-0 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
       <div className="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
 
       <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -146,6 +157,23 @@ const ContactPage = () => {
               required
               className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#1b4c87]"
             />
+            <h2 className="text-xl text-[#1b4c87] mb-2">
+                Service Required
+            </h2>
+            <select
+              name="service"
+              value={form.service}
+              onChange={handleChange}
+              required
+              className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#1b4c87] bg-white"
+            >
+              <option value="">Select a Service</option>
+              <option value="Website Development">Website Development</option>
+              <option value="Software Development">Software Development</option>
+              <option value="Mobile Development">Mobile Development</option>
+              <option value="Digital Marketing">Digital Marketing</option>
+              <option value="BPO">BPO</option>
+            </select>
             <h2 className="text-xl text-[#1b4c87] mb-2">
                 Message
             </h2>

@@ -38,6 +38,7 @@ const ServicesPage = () => {
       id: 1,
       image: img1,
       title: 'Software Development',
+      route: '/services/software-development',
       description: 'Custom enterprise software solutions tailored to your business needs. We build scalable, secure applications using modern technologies.',
       features: ['Custom Solutions', 'Scalable Architecture', 'Cloud Integration', 'API Development']
     },
@@ -45,6 +46,7 @@ const ServicesPage = () => {
       id: 2,
       image: img2,
       title: 'Mobile App Development',
+      route: '/services/mobile-app-development',
       description: 'High-performance mobile applications for iOS and Android. Native and cross-platform solutions that deliver exceptional user experiences.',
       features: ['iOS & Android', 'React Native', 'Flutter', 'App Store Optimization']
     },
@@ -52,6 +54,7 @@ const ServicesPage = () => {
       id: 3,
       image: img3,
       title: 'Website Development',
+      route: '/services/web-development',
       description: 'Modern, responsive websites designed to convert visitors into customers. SEO-optimized and built for performance.',
       features: ['Responsive Design', 'E-commerce', 'CMS Integration', 'Performance Optimized']
     },
@@ -59,6 +62,7 @@ const ServicesPage = () => {
       id: 4,
       image: img4,
       title: 'SEO & Digital Marketing',
+      route: '/services/digital-marketing',
       description: 'Data-driven marketing strategies that increase visibility and drive qualified traffic. Comprehensive solutions for growth.',
       features: ['Search Engine Optimization', 'PPC Campaigns', 'Content Marketing', 'Social Media']
     },
@@ -66,6 +70,7 @@ const ServicesPage = () => {
       id: 5,
       image: img5,
       title: 'BPO Services',
+      route: '/services/bpo-services',
       description: 'Streamline your operations with our comprehensive business process outsourcing. Focus on your core business.',
       features: ['Customer Support', 'Back Office', 'Technical Support', '24/7 Service']
     }
@@ -79,7 +84,7 @@ const ServicesPage = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-white"></div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <div
-            className="inline-block text-sm text-blue-600 font-semibold mb-6 px-4 py-2 bg-blue-50 rounded-full uppercase tracking-wide"
+            className="inline-block text-sm text-[#1b4c87] font-semibold mb-6 px-4 py-2 bg-blue-50 rounded-full uppercase tracking-wide"
             style={{
               animation: 'fadeInUp 0.6s ease-out'
             }}
@@ -93,7 +98,7 @@ const ServicesPage = () => {
             }}
           >
             Solutions That Drive<br />
-            <span className="text-blue-600">Business Growth</span>
+            <span className="text-[#1b4c87]">Business Growth</span>
           </h1>
           <p
             className="text-xl lg:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed"
@@ -137,18 +142,18 @@ const ServicesPage = () => {
                           : 'none'
                       }}
                     >
-                      <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-3"></span>
+                      <span className="w-1.5 h-1.5 bg-[#1b4c87] rounded-full mr-3"></span>
                       {feature}
                     </li>
                   ))}
                 </ul>
-                <a
-                  href="#"
-                  className="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 group"
+                <button
+                  onClick={() => navigate(service.route)}
+                  className="inline-flex items-center text-[#1b4c87] font-medium hover:text-blue-700 group"
                 >
                   <span>Learn more</span>
                   <span className="ml-1 transform transition-transform group-hover:translate-x-1">→</span>
-                </a>
+                </button>
               </div>
               <div className={index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}>
                 <div className="overflow-hidden">
@@ -229,13 +234,13 @@ const ServicesPage = () => {
           >
             <button
               onClick={handleClick}
-              className="bg-blue-600 text-white px-8 py-3 font-medium hover:bg-blue-700 transition-colors"
+              className="bg-[#1b4c87] text-white px-8 py-3 font-medium hover:bg-blue-800 transition-colors"
             >
               Get Started
             </button>
-            <button className="border border-gray-300 text-gray-700 px-8 py-3 font-medium hover:bg-gray-50 transition-colors">
+            {/* <button className="border border-gray-300 text-gray-700 px-8 py-3 font-medium hover:bg-gray-50 transition-colors">
               View Portfolio
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

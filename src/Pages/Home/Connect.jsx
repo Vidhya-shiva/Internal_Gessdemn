@@ -69,7 +69,7 @@ const Connect = ({ autoOpen = false }) => {
             <section className="w-full max-w-6xl mx-auto text-center py-12">
                 <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
                     Let's Build Something
-                    <span className="text-blue-600"> Amazing Together</span>
+                    <span className="text-[#1b4c87]"> Amazing Together</span>
                 </h1>
 
                 <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-10">
@@ -78,7 +78,7 @@ const Connect = ({ autoOpen = false }) => {
 
                 <button
                     onClick={() => setIsFormOpen(true)}
-                    className="inline-flex items-center space-x-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-10 py-5 rounded-full transition-all shadow-lg hover:shadow-xl hover:scale-105 text-lg"
+                    className="inline-flex items-center space-x-3 bg-[#1b4c87] hover:bg-blue-800 text-white font-semibold px-10 py-5 rounded-full transition-all shadow-lg hover:shadow-xl hover:scale-105 text-lg"
                 >
                     <span>Get Started</span>
                     <Send size={22} />
@@ -169,7 +169,7 @@ const Connect = ({ autoOpen = false }) => {
                                     {/* Submit Button */}
                                     <button
                                         type="submit"
-                                        className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-4 rounded-full transition-all shadow-md hover:shadow-lg mt-8 flex items-center justify-center space-x-2"
+                                        className="w-full bg-[#1b4c87] hover:bg-blue-700 text-white font-semibold py-4 rounded-full transition-all shadow-md hover:shadow-lg mt-8 flex items-center justify-center space-x-2"
                                     >
                                         <span>Submit</span>
                                         <Send size={18} />
@@ -182,30 +182,15 @@ const Connect = ({ autoOpen = false }) => {
                                 </form>
                             </div>
 
-                            {/* Right Side - Image */}
-                            <div className="hidden md:block w-1/2 bg-gradient-to-br from-blue-400 to-blue-600 p-12 relative overflow-hidden">
-                                <div className="absolute inset-0 bg-blue-500/20"></div>
-                                <div className="relative z-10 h-full flex flex-col items-center justify-center">
-                                    <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center">
-                                        <div className="w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden shadow-2xl border-4 border-white/30">
-                                            <img
-                                                src={yourImage}
-                                                alt="Expert Solutions"
-                                                className="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                        <h3 className="text-2xl font-bold text-white mb-3">
-                                            Expert Solutions
-                                        </h3>
-                                        <p className="text-blue-100">
-                                            Transform your ideas into powerful digital solutions with our expert team
-                                        </p>
-                                    </div>
-
-                                    {/* Decorative elements */}
-                                    <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
-                                    <div className="absolute bottom-10 right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-                                </div>
+                            {/* Right Side - Full Image */}
+                            <div className="hidden md:block w-1/2 relative overflow-hidden">
+                                <img
+                                    src={yourImage}
+                                    alt="Contact Us"
+                                    className="w-full h-full object-cover"
+                                />
+                                {/* Optional overlay for better text visibility if needed */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                             </div>
                         </div>
                     </div>

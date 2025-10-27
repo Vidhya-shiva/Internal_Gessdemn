@@ -14,7 +14,7 @@ const BlogPage = () => {
       date: "Oct 25, 2025",
       category: "Career",
       readTime: "8 min read",
-      color: "blue",
+      color: "#1b4c87",
       icon: Briefcase,
       preview: "In 2025, LinkedIn has evolved far beyond a networking site. It has become a global job ecosystem, blending professional connections, AI-driven hiring, and skill development in one platform...",
       images: [
@@ -49,7 +49,7 @@ const BlogPage = () => {
       date: "Oct 24, 2025",
       category: "Technology",
       readTime: "10 min read",
-      color: "purple",
+      color: "#1b4c87",
       icon: Brain,
       preview: "In 2025, Artificial Intelligence is no longer a futuristic buzzword—it's a driving force behind the world's most advanced innovations. From healthcare and finance to education and entertainment...",
       images: [
@@ -99,7 +99,7 @@ const BlogPage = () => {
       {/* Navbar */}
       <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="text-xl font-semibold text-blue-600">Insights</div>
+          <div className="text-xl font-semibold text-[#1b4c87]">Insights</div>
           <div className="text-sm text-gray-600">Technology & Career</div>
         </div>
       </nav>
@@ -117,7 +117,7 @@ const BlogPage = () => {
                     index !== blogs.length - 1 ? 'border-b border-gray-200' : ''
                   } ${
                     expandedBlog === blog.id 
-                      ? blog.color === 'blue' ? 'bg-blue-50' : 'bg-purple-50'
+                      ? blog.color === 'blue' ? 'bg-#1b4c87' : 'bg-purple-50'
                       : 'hover:bg-gray-50'
                   }`}
                   onClick={() => handleBlogClick(blog.id)}
@@ -125,8 +125,8 @@ const BlogPage = () => {
                   {/* Category Badge */}
                   <div className="flex items-center gap-2 mb-4">
                     <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
-                      blog.color === 'blue' 
-                        ? 'bg-blue-100 text-blue-700' 
+                      blog.color === '#1b4c87' 
+                        ? 'bg-[#1b4c87] text-white' 
                         : 'bg-purple-100 text-purple-700'
                     }`}>
                       {React.createElement(blog.icon, { className: 'w-3.5 h-3.5' })}
@@ -141,7 +141,7 @@ const BlogPage = () => {
                   {/* Author */}
                   <div className="flex items-center gap-3 mb-4">
                     <img
-                      src={`https://ui-avatars.com/api/?name=${blog.author.replace(' ', '+')}&background=${blog.color === 'blue' ? '2563eb' : '7c3aed'}&color=fff&size=100`}
+                      src={`https://ui-avatars.com/api/?name=${blog.author.replace(' ', '+')}&background=${blog.color === '#1b4c87' ? '2563eb' : '7c3aed'}&color=fff&size=100`}
                       alt={blog.author}
                       className="w-11 h-11 rounded-full"
                     />
@@ -175,7 +175,7 @@ const BlogPage = () => {
 
                   {/* Read More */}
                   <div className={`flex items-center gap-1 font-medium text-sm mt-4 group ${
-                    blog.color === 'blue' ? 'text-blue-600' : 'text-purple-600'
+                    blog.color === '#1b4c87' ? 'text-[#1b4c87]' : 'text-purple-600'
                   }`}>
                     <span>{expandedBlog === blog.id ? 'Show less' : 'Read full article'}</span>
                     <ChevronRight className={`w-4 h-4 transition-transform ${expandedBlog === blog.id ? 'rotate-90' : 'group-hover:translate-x-1'}`} />

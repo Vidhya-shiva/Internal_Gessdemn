@@ -7,28 +7,28 @@ const Content = () => {
       icon: CheckCircle,
       title: "Trusted Expertise",
       description: "Years of industry experience and proven results.",
-      color: "text-blue-600",
+      color: "text-[#1b4c87]",
       bgColor: "bg-blue-50"
     },
     {
       icon: Lightbulb,
       title: "Innovative Approach",
       description: "Creative and effective solutions for modern problems.",
-      color: "text-indigo-600",
+      color: "text-[#1b4c87]",
       bgColor: "bg-indigo-50"
     },
     {
       icon: Users,
       title: "Client-Centric",
       description: "Your goals are our mission — always.",
-      color: "text-blue-700",
+      color: "text-[#1b4c87]",
       bgColor: "bg-blue-50"
     },
     {
       icon: Shield,
       title: "Secure & Reliable",
       description: "Security-first mindset for peace of mind.",
-      color: "text-cyan-600",
+      color: "text-[#1b4c87]",
       bgColor: "bg-cyan-50"
     }
   ];
@@ -70,7 +70,7 @@ const Content = () => {
       <section className="py-12 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 animate-fadeIn">
-            <h2 className="text-5xl font-bold text-blue-800 mb-4">
+            <h2 className="text-5xl font-bold text-[#1b4c87] mb-4">
               Why Choose Us
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -112,7 +112,7 @@ const Content = () => {
       <section className="py-4 px-4 bg-gradient-to-br from-white to-blue-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-blue-800 mb-4">
+            <h2 className="text-5xl font-bold text-[#1b4c87] mb-4">
               Our Achievements
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
